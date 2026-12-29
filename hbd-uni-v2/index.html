@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBD 20th UNIIII! 🎀✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dramatic Velvet Curtains (Stage 1 Backdrop & Opening Animation) -->
+  <div class="curtain-backdrop" id="curtainBackdrop" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-valance"></div>
+  </div>
+
+  <!-- Confetti & Sparkle Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control -->
+  <button class="music-pill" id="musicBtn" type="button" aria-label="Toggle musik">
+    <span class="music-icon" id="musicIcon">🔇</span>
+    <span class="music-label" id="musicLabel">Putar Lagu</span>
+  </button>
+
+  <main class="app-shell">
+    <!-- STAGE 1: Curtain Intro with Age 20 + Baby Photo + Happy Birthday + Countdown -->
+    <section class="stage stage-curtain active" id="stageCurtain">
+      <div class="curtain-sparkle-row" aria-hidden="true">✦ ✿ ✦</div>
+
+      <!-- Giant 2 [Photo] 0 -->
+      <div class="age-photo-lockup">
+        <span class="age-digit">2</span>
+        <div class="baby-photo-wrap">
+          <div class="party-hat" aria-hidden="true">
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6L12 52H52L32 6Z" fill="#FFD166" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M19 36L45 30" stroke="#FF6B9D" stroke-width="4" stroke-linecap="round"/>
+              <path d="M15.5 45L48.5 39" stroke="#FF85B3" stroke-width="4" stroke-linecap="round"/>
+              <path d="M24 25L40 21" stroke="#FF85B3" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="32" cy="7" r="5.5" fill="#FF6B9D" stroke="#FFFFFF" stroke-width="2.5"/>
+              <ellipse cx="32" cy="52" rx="22" ry="4" fill="#FFF0F6" stroke="#FF85B3" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="baby-photo-ring">
+            <img
+              id="babyPhoto"
+              src=""
+              alt="Foto Kecil Uni"
+              class="baby-photo hidden"
+            />
+            <div class="baby-photo-fallback" id="babyPhotoFallback">
+              <span>👶🏻</span>
+              <small>Foto kecil nyusul</small>
+            </div>
+          </div>
+        </div>
+        <span class="age-digit">0</span>
+      </div>
+
+      <h1 class="script-title">Happy<br />Birthday</h1>
+      <p class="curtain-sub">Untuk Kakak Sepupu Tercantik, <span id="introName">Uniii</span> 🎀</p>
+
+      <!-- Live Countdown Timer to Dec 30, 2026 -->
+      <div class="countdown-box" id="countdownBox">
+        <div class="countdown-label" id="countdownLabel">⏳ Menuju 30 Desember • Ultah ke-20</div>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="cd-item"><span id="cdDays">00</span><small>Hari</small></div>
+          <div class="cd-item"><span id="cdHours">00</span><small>Jam</small></div>
+          <div class="cd-item"><span id="cdMins">00</span><small>Menit</small></div>
+          <div class="cd-item"><span id="cdSecs">00</span><small>Detik</small></div>
+        </div>
+      </div>
+
+      <button class="btn-open-curtain" id="openCurtainBtn" type="button">
+        Open
+      </button>
+    </section>
+
+    <!-- STAGE 2: Interactive Birthday Cake -->
+    <section class="stage stage-cake" id="stageCake" aria-hidden="true">
+      <div class="badge-pill">🎂 Make A Wish!</div>
+      <h2 class="section-title">Tiup Lilinnya Duluuu! 🕯️✨</h2>
+      <p class="subtitle" id="cakeHint">Pejamin mata, buat harapan terbaik di usia 20 tahun, terus tap semua lilinnya!</p>
+
+      <div class="cake-and-calendar">
+        <div class="cake-stage">
+          <div class="cake" id="birthdayCake">
+            <div class="candles" id="candlesContainer">
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin 1">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin 2">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin 3">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </button>
+            </div>
+            <div class="cake-top-icing"></div>
+            <div class="cake-tier cake-tier-top"></div>
+            <div class="cake-tier cake-tier-bottom">
+              <div class="ribbon-band">🎀 20 🎀</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <!-- Super Cute December 2026 Calendar -->
+        <div class="cute-calendar" aria-label="Kalender Desember 2026">
+          <div class="cal-top-rings" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cal-header">
+            <span>🎀 Desember 2026 🎀</span>
+          </div>
+          <div class="cal-weekdays">
+            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+          </div>
+          <div class="cal-days">
+            <span class="empty"></span><span class="empty"></span>
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+            <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+            <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+            <span>27</span><span>28</span><span class="today-mark" title="Hari ini">29</span>
+            <span class="bday-mark" title="Ultah ke-20 Uni!">30<small>🎂</small></span>
+            <span>31</span>
+          </div>
+          <div class="cal-footer">💖 30 Des: Hari Spesial Uniii ke-20! ✨</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="blowAllBtn" type="button">
+        Fuuuh! Tiup Semua Lilin 🌬️✨
+      </button>
+    </section>
+
+    <!-- STAGE 3: Main Girly Birthday Card -->
+    <section class="stage stage-card" id="stageCard" aria-hidden="true">
+      <div class="card-container">
+        <div class="ribbon-corner left">🎀</div>
+        <div class="ribbon-corner right">🎀</div>
+
+        <header class="card-header">
+          <div class="sparkle-tag">✨ Happy 20th Birthday, Uni ✨</div>
+          <h1 class="card-title">Selamat Bertumbuh</h1>
+        </header>
+
+        <!-- Cute Photo Frame -->
+        <div class="photo-frame-wrap">
+          <div class="photo-crown" aria-hidden="true">👑</div>
+          <div class="photo-ring">
+            <img
+              id="birthdayPhoto"
+              src=""
+              alt="Foto Cantik Uni"
+              class="birthday-photo hidden"
+            />
+            <div class="photo-fallback" id="photoFallback" aria-hidden="true">
+              <div class="avatar-emoji">👸🏻</div>
+              <span class="avatar-caption">Si Paling Cantik 💖</span>
+            </div>
+          </div>
+          <div class="photo-sparkles" aria-hidden="true">✨ 💖 ✨</div>
+        </div>
+
+        <!-- Greeting Text (from Screenshot 3) -->
+        <article class="message-box letter-prose">
+          <p>
+            Untukmu yang bersyukur atas angka yang terus bertambah,<br />
+            dan untuk hidup yang terus berjalan, semoga ia selalu beriringan denganmu lengkap bersama ungkapan syukur dan seluruh taburan hal baik yang ada pada semesta.
+          </p>
+          <p class="letter-divider">....</p>
+          <p>
+            Untuk setiap harap yang tersembunyi di antara doa-doa yang kau langitkan pada peraduan siang dan malam, semoga ia segera hadir melengkapi hidupmu.<br />
+            Untuk mimpi yang sedang kau jalani dengan setiap pijakan kakimu, semoga langkahnya selalu dipenuhi dengan keberkahan.
+          </p>
+          <p class="letter-divider">....</p>
+          <p>
+            Dan untukmu selamat bertumbuh, selamat merayakan harimu, menetaplah lebih lama di luasnya semesta ini. Semoga kau selalu menjadi manusia favorit semesta yang merengkuh dan menjagamu dengan seluruh kebaikan yang hadir pada setiap alur hidupmu di bumi.
+          </p>
+          <p class="letter-credit">@adek pujiann</p>
+        </article>
+
+        <!-- Button to go to Stage 4 (Tumpukan Kado) -->
+        <button class="btn-primary next-gifts-btn" id="toGiftsBtn" type="button">
+          Buka Tumpukan Kado Spesial 🎁✨
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Tumpukan Kado Spesial (9 Gifts + Compliments + Final Question) -->
+    <section class="stage stage-gifts" id="stageGifts" aria-hidden="true">
+      <div class="card-container">
+        <div class="ribbon-corner left">🎀</div>
+        <div class="ribbon-corner right">🎀</div>
+
+        <header class="card-header">
+          <div class="sparkle-tag">🎁 Surprise Box For Uni 🎁</div>
+          <h2 class="card-title">Tumpukan Kado Spesial!</h2>
+          <p class="gifts-counter" id="giftsCounter">0 / 9 Kado Terbuka 🎀 (Klik satu-satu yaa!)</p>
+        </header>
+
+        <!-- 9 Gift Pile Grid -->
+        <div class="gifts-section">
+          <div class="gifts-pile-grid">
+            <button class="gift-box" type="button" data-gift="voucher">
+              <span class="gift-emoji">🎁</span>
+              <span class="gift-label">Kado 1</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="doa">
+              <span class="gift-emoji">🎀</span>
+              <span class="gift-label">Kado 2</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="semangat20">
+              <span class="gift-emoji">✨</span>
+              <span class="gift-label">Kado 3</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="rezeki">
+              <span class="gift-emoji">🤲</span>
+              <span class="gift-label">Kado 4</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="selfcare">
+              <span class="gift-emoji">🌸</span>
+              <span class="gift-label">Kado 5</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="bahagia">
+              <span class="gift-emoji">🌟</span>
+              <span class="gift-label">Kado 6</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="mimpi">
+              <span class="gift-emoji">🦋</span>
+              <span class="gift-label">Kado 7</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="peluk">
+              <span class="gift-emoji">💌</span>
+              <span class="gift-label">Kado 8</span>
+            </button>
+            <button class="gift-box" type="button" data-gift="pujian">
+              <span class="gift-emoji">💝</span>
+              <span class="gift-label">Kado 9</span>
+            </button>
+          </div>
+          <div class="gift-reveal hidden" id="giftReveal" aria-live="polite"></div>
+        </div>
+
+        <!-- Compliment Spam Button -->
+        <div class="compliment-section">
+          <button class="btn-secondary" id="complimentBtn" type="button">
+            Klik Buat Dapat Pujian Gratis ✨
+          </button>
+          <p class="compliment-output" id="complimentOutput"></p>
+        </div>
+
+        <!-- Playful Dodging Question -->
+        <div class="playful-section" id="playfulSection">
+          <p class="playful-question">Suka gak sama kejutannya? 😊👉👈</p>
+          <div class="playful-buttons" id="playfulButtons">
+            <button class="btn-yes" id="yesBtn" type="button">SUKA BANGETTT 💖</button>
+            <button class="btn-no" id="noBtn" type="button">Biasa aja 😒</button>
+          </div>
+          <div class="final-secret hidden" id="finalSecret">
+            Yeaaay!! Makasih udah jadi kakak sepupu terbaik & tergemes! Sehat selalu & bahagia terus di umur 20 ya Uniii! 🎀💐💖
+          </div>
+        </div>
+
+        <button class="btn-back-link" id="backToLetterBtn" type="button">
+          ← Baca Ulang Ucapan Selamat Bertumbuh
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
